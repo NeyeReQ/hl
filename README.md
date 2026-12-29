@@ -119,3 +119,22 @@ Back up saves and test with a small handful of lines before building a large bat
 ## Project principle
 
 Prefer correct dialogue coverage and clean installation over a misleading claim of “100% dubbed”. Every row must be traceable from its source text to its original Wwise media ID and its tested replacement audio.
+
+
+### Important: the WwiseAudio folder is not in the installed game directory
+
+Do **not** look for `Phoenix/Content/WwiseAudio/windows/en-us` as a normal folder under the game installation. In Hogwarts Legacy, the original audio assets are packed into the game's archives (for example `Phoenix/Content/Paks/pakchunk*.pak` and, on newer packaging, related container files). Use an HL-compatible FModel build to browse/extract the original assets.
+
+The path `Phoenix/Content/WwiseAudio/windows/en-us` is the **virtual mount path inside the mod package**. Create it yourself in a staging folder, then place the replacement `.wem` files there before packaging. Example staging tree:
+
+```text
+work/mod_stage/
+└── Phoenix/
+    └── Content/
+        └── WwiseAudio/
+            └── windows/
+                └── en-us/
+                    └── 123456789.wem
+```
+
+The `Hogwarts Legacy Audio Files - Voiceover.csv` spreadsheet is a separate community reference database, not a file expected to exist in the game installation.
