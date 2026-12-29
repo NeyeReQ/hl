@@ -90,7 +90,7 @@ The Wwise project and exact conversion settings still need to be verified agains
 ### 7. Build the PAK
 
 ```powershell
-.\tools\build_pak.ps1 -WemDir work/wem -UnrealPak "C:\Path\To\UnrealPak.exe" -Output "dist\PolishVoiceover_P.pak"
+.\tools\build_pak.ps1 -Manifest work/dialogue.csv -WemDir work/wem -UnrealPak "C:\Path\To\UnrealPak.exe" -Output "dist\PolishVoiceover_P.pak"
 ```
 
 Install the generated PAK into:
