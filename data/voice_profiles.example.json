@@ -1,0 +1,19 @@
+{
+  "provider": "edge-tts",
+  "locale": "pl-PL",
+  "voices": {
+    "male_default": "pl-PL-MarekNeural",
+    "female_default": "pl-PL-ZofiaNeural"
+  },
+  "character_assignments": {
+    "Sebastian Sallow": "pl-PL-MarekNeural",
+    "Professor Fig": "pl-PL-MarekNeural",
+    "Ranrok": "pl-PL-MarekNeural",
+    "Professor Weasley": "pl-PL-ZofiaNeural"
+  },
+  "notes": [
+    "These are generic Polish TTS voices, not imitations of the original actors.",
+    "The free Edge TTS voice selection is limited; audition and approve voices before generating a large batch.",
+    "Character assignments are examples and should be revised after listening to preview lines."
+  ]
+}
