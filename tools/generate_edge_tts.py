@@ -13,7 +13,8 @@ from pathlib import Path
 import edge_tts
 
 ID_PATTERN = re.compile(r"^[0-9]+$")
-DEFAULT_VOICES = {"male": "pl-PL-MarekNeural", "female": "pl-PL-ZofiaNeural"}
+TRUE_VALUES = {"1", "true", "yes", "y"}
+FALSE_VALUES = {"0", "false", "no", "n", ""}
 
 
 def parse_args() -> argparse.Namespace:
@@ -30,7 +31,12 @@ def parse_args() -> argparse.Namespace:
 
 
 def enabled(value: str | None) -> bool:
-    return (value or "").strip().lower() not in {"0", "false", "no", "n", "off"}
+    normalized = (value or "").strip().lower()
+    if normalized in TRUE_VALUES:
+        return True
+    if normalized in FALSE_VALUES:
+        return False
+    raise ValueError(f"unrecognized enabled value: {value!r}")
 
 
 def load_rows(path: Path) -> list[dict[str, str]]:
@@ -41,7 +47,7 @@ def load_rows(path: Path) -> list[dict[str, str]]:
     seen: set[str] = set()
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        required = {"wem_id", "polish_text", "voice"}
+        required = {"wem_id", "polish_text", "voice", "enabled"}
         missing = required - set(reader.fieldnames or [])
         if missing:
             raise ValueError("Missing CSV columns: " + ", ".join(sorted(missing)))
