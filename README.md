@@ -17,7 +17,7 @@ This is a voice replacement project. It is **not** a subtitles-only translation 
 - `tools/validate_manifest.py` — checks IDs, translations, voice assignments, and missing entries.
 - `tools/generate_edge_tts.py` — generates Polish preview/source audio using the two Polish Microsoft Edge neural voices.
 - `tools/convert_to_wav.ps1` — converts generated MP3 files to PCM WAV for Wwise Authoring.
-- `tools/build_pak.ps1` — packages Wwise-exported `.wem` files into a Hogwarts Legacy override PAK.
+- `tools/build_pak.ps1` — checks manifest coverage and packages only enabled Wwise `.wem` files into a Hogwarts Legacy override PAK.
 
 ## Current status
 
