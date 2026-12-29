@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+work/
+dist/
+*.mp3
+*.wav
+*.wem
+*.bnk
+*.pak
+*.ucas
+*.utoc
+WwiseProjects/
