@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-REQUIRED_COLUMNS = {"wem_id", "polish_text", "voice"}
+REQUIRED_COLUMNS = {"wem_id", "polish_text", "voice", "enabled"}
 ID_PATTERN = re.compile(r"^[0-9]+$")
 TRUE_VALUES = {"1", "true", "yes", "y"}
 FALSE_VALUES = {"0", "false", "no", "n", ""}
@@ -93,6 +93,9 @@ def main() -> int:
     except (OSError, UnicodeError, csv.Error) as exc:
         print(f"ERROR: could not read manifest: {exc}", file=sys.stderr)
         return 2
+
+    if not seen_ids:
+        warnings.append("manifest contains no dialogue rows yet")
 
     for warning in warnings:
         print(f"WARNING: {warning}")
